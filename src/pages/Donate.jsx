@@ -1,111 +1,135 @@
-import React from "react";
+import React, { useState } from "react";
+import axios from "axios";
+import "./Form.css";
 
-function Donate() {
+const Donate = () => {
+
+  const [form, setForm] = useState({
+    name: "",
+    org: "",
+    email: "",
+    phone: "",
+    foodType: "",
+    category: "",
+    quantity: "",
+    unit: "",
+    expiry: "",
+    address: "",
+    city: "",
+    state: "",
+    zip: "",
+    pickupDate: "",
+    time: "",
+    notes: ""
+  });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      await axios.post("http://localhost:8081/food/add", form);
+      alert("Donation Saved ✅");
+    } catch (err) {
+      alert("Error ❌");
+    }
+  };
+
   return (
-    <div className="bg-gray-100 min-h-screen">
+    <div className="page">
 
-      {/* TOP STRIP */}
-      <div className="bg-gray-900 text-white text-center py-2 text-sm">
-        Food Waste Reduction Platform
-      </div>
+      <div className="top-bar">Food Waste Reduction Platform</div>
 
-      {/* PAGE TITLE */}
-      <div className="text-center py-10">
-        <h1 className="text-4xl font-bold mb-3">
-          Donate Surplus Food
-        </h1>
-        <p className="text-gray-600">
-          Help reduce food waste and support those in need. Fill out the form below to donate your surplus food.
-        </p>
-      </div>
+      <h1 className="heading">Donate Surplus Food</h1>
+      <p className="sub">
+        Help reduce food waste and support those in need.
+      </p>
 
-      {/* FORM CARD */}
-      <div className="max-w-4xl mx-auto bg-white shadow-md rounded-lg p-8">
+      <form className="card" onSubmit={handleSubmit}>
 
-        {/* Donor Info */}
-        <h2 className="text-xl font-semibold mb-4">Donor Information</h2>
-
-        <div className="grid md:grid-cols-2 gap-4 mb-6">
-          <input className="input" placeholder="Full Name *" />
-          <input className="input" placeholder="Organization Name (Optional)" />
-          <input className="input" placeholder="Email Address *" />
-          <input className="input" placeholder="Phone Number *" />
+        {/* DONOR */}
+        <h3>Donor Information</h3>
+        <div className="grid">
+          <input name="name" onChange={handleChange} placeholder="Full Name *" />
+          <input name="org" onChange={handleChange} placeholder="Organization Name (Optional)" />
+          <input name="email" onChange={handleChange} placeholder="Email Address *" />
+          <input name="phone" onChange={handleChange} placeholder="Phone Number *" />
         </div>
 
-        {/* Food Details */}
-        <h2 className="text-xl font-semibold mb-4">Food Details</h2>
+        {/* FOOD */}
+        <h3>Food Details</h3>
+        <div className="grid">
+          <input name="foodType" onChange={handleChange} placeholder="Food Type *" />
 
-        <div className="grid md:grid-cols-2 gap-4 mb-6">
-          <input className="input" placeholder="Food Type *" />
-          <select className="input">
-            <option>Select category</option>
-            <option>Cooked Meals</option>
-            <option>Vegetables</option>
-            <option>Fruits</option>
-            <option>Bakery</option>
+          {/* CATEGORY */}
+          <select name="category" onChange={handleChange}>
+            <option value="">Select category</option>
+            <option>Cooked Food</option>
+            <option>Raw Food</option>
+            <option>Packaged Food</option>
+            <option>Fruits & Vegetables</option>
+            <option>Bakery Items</option>
           </select>
-          <input className="input" placeholder="Quantity *" />
-          <select className="input">
-            <option>Select unit</option>
-            <option>Kg</option>
-            <option>Liters</option>
-            <option>Packets</option>
+
+          <input name="quantity" onChange={handleChange} placeholder="Quantity *" />
+
+          {/* UNIT */}
+          <select name="unit" onChange={handleChange}>
+            <option value="">Select unit</option>
+            <option>kg</option>
+            <option>grams</option>
+            <option>plates</option>
+            <option>packets</option>
+            <option>liters</option>
           </select>
-          <input type="date" className="input md:col-span-2" />
+
+          <input type="date" name="expiry" onChange={handleChange} className="full" />
         </div>
 
-        {/* Pickup Details */}
-        <h2 className="text-xl font-semibold mb-4">Pickup Details</h2>
+        {/* PICKUP */}
+        <h3>Pickup Details</h3>
+        <div className="grid">
+          <input name="address" onChange={handleChange} placeholder="Pickup Address *" className="full"/>
+          <input name="city" onChange={handleChange} placeholder="City *" />
+          <input name="state" onChange={handleChange} placeholder="State *" />
+          <input name="zip" onChange={handleChange} placeholder="ZIP Code *" />
 
-        <div className="grid md:grid-cols-2 gap-4 mb-6">
-          <input className="input md:col-span-2" placeholder="Pickup Address *" />
-          <input className="input" placeholder="City *" />
-          <input className="input" placeholder="State *" />
-          <input className="input" placeholder="ZIP Code *" />
-          <input type="date" className="input" />
-          <select className="input">
-            <option>Select time</option>
-            <option>Morning</option>
-            <option>Afternoon</option>
-            <option>Evening</option>
+          <input type="date" name="pickupDate" onChange={handleChange} className="full"/>
+
+          {/* TIME */}
+          <select name="time" onChange={handleChange} className="full">
+            <option value="">Select time</option>
+            <option>Morning (8 AM - 12 PM)</option>
+            <option>Afternoon (12 PM - 4 PM)</option>
+            <option>Evening (4 PM - 8 PM)</option>
+            <option>Night (8 PM - 11 PM)</option>
           </select>
+
+          <textarea name="notes" onChange={handleChange} placeholder="Special Instructions (Optional)" />
         </div>
 
-        <textarea
-          className="input w-full mb-6"
-          rows="3"
-          placeholder="Special Instructions (Optional)"
-        ></textarea>
-
-        {/* Buttons */}
-        <div className="flex justify-end gap-4">
-          <button className="px-6 py-2 border rounded-md">
-            Clear Form
-          </button>
-          <button className="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700">
-            Submit Donation
-          </button>
+        <div className="btn-row">
+          <button type="reset" className="btn-light">Clear Form</button>
+          <button type="submit" className="btn-green">Submit Donation</button>
         </div>
-      </div>
 
-      {/* What Happens Next */}
-      <div className="max-w-4xl mx-auto mt-10 bg-blue-100 p-6 rounded-lg">
-        <h3 className="font-semibold mb-3">What Happens Next?</h3>
-        <ul className="list-disc list-inside text-gray-700 space-y-2">
-          <li>We'll review your donation and match it with nearby organizations</li>
-          <li>You'll receive confirmation within 24 hours</li>
-          <li>A coordinator will contact you for pickup details</li>
-          <li>Track your donation impact through dashboard</li>
+      </form>
+
+      <div className="info">
+        <h4>What Happens Next?</h4>
+        <ul>
+          <li>We’ll review your donation</li>
+          <li>You’ll receive confirmation</li>
+          <li>Pickup will be arranged</li>
+          <li>Track via dashboard</li>
         </ul>
-      </div>
-
-      {/* Footer */}
-      <div className="bg-gray-900 text-white mt-16 py-6 text-center">
-        © 2026 SaveServe. All rights reserved.
       </div>
 
     </div>
   );
-}
+};
 
 export default Donate;

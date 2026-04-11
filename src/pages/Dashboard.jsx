@@ -1,27 +1,63 @@
 import { useEffect, useState } from "react";
+import axios from "axios";
 
 function Dashboard() {
-  const [donations, setDonations] = useState([]);
+
+  const [data, setData] = useState([]);
 
   useEffect(() => {
-    const saved = localStorage.getItem("donations");
-    if (saved) setDonations(JSON.parse(saved));
+    fetchData();
   }, []);
 
-  const totalDonations = donations.length;
+  const fetchData = () => {
+    axios.get("http://localhost:8081/food")
+      .then(res => setData(res.data));
+  };
+
+  const updateStatus = (id, status) => {
+    axios.put(`http://localhost:8081/food/${id}`, { status })
+      .then(() => fetchData());
+  };
 
   return (
-    <div className="min-h-screen bg-gray-100 py-12 px-6">
-      <div className="max-w-6xl mx-auto text-center">
-        <h1 className="text-4xl font-bold mb-10">Admin Dashboard</h1>
+    <div style={{ padding: "40px" }}>
+      <h2>Admin Dashboard</h2>
 
-        <div className="bg-white shadow-lg rounded-2xl p-8">
-          <h2 className="text-xl text-gray-500">Total Donations</h2>
-          <p className="text-5xl font-bold text-green-600 mt-4">
-            {totalDonations}
-          </p>
-        </div>
-      </div>
+      <table border="1" cellPadding="10">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Food</th>
+            <th>Qty</th>
+            <th>City</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {data.map((item) => (
+            <tr key={item.id}>
+              <td>{item.name}</td>
+              <td>{item.foodType}</td>
+              <td>{item.quantity} {item.unit}</td>
+              <td>{item.city}</td>
+              <td>{item.status}</td>
+
+              <td>
+                <button onClick={() => updateStatus(item.id, "Approved")}>
+                  Approve
+                </button>
+
+                <button onClick={() => updateStatus(item.id, "Completed")}>
+                  Complete
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+
+      </table>
     </div>
   );
 }

@@ -1,0 +1,141 @@
+body {
+  background: #f1f5f9;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* TOP BAR */
+.top-bar {
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  padding: 12px;
+  font-size: 14px;
+}
+
+/* PAGE */
+.page {
+  padding: 60px 20px;
+}
+
+/* TITLE */
+.heading {
+  text-align: center;
+  font-size: 42px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.sub {
+  text-align: center;
+  color: #6b7280;
+  margin: 15px auto 40px;
+  max-width: 700px;
+  font-size: 16px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  max-width: 1100px;
+  margin: auto;
+  padding: 45px;   /* 🔥 more spacing */
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* SECTION HEADINGS */
+h3 {
+  margin-top: 30px;
+  margin-bottom: 18px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;   /* 🔥 more gap */
+}
+
+/* INPUTS */
+input, select, textarea {
+  width: 100%;
+  padding: 16px 20px;   /* 🔥 LEFT SPACE FIX */
+  height: 52px;         /* 🔥 BIGGER HEIGHT */
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 16px;      /* 🔥 BIG TEXT */
+  color: #111827;
+  background: #f9fafb;
+}
+
+/* TEXTAREA */
+textarea {
+  height: 110px;
+  grid-column: span 2;
+}
+
+/* FULL WIDTH */
+.full {
+  grid-column: span 2;
+}
+
+/* FOCUS */
+input:focus, select:focus, textarea:focus {
+  border: 2px solid #16a34a;
+  outline: none;
+  background: white;
+}
+
+/* BUTTONS */
+.btn-row {
+  margin-top: 30px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn-light {
+  background: #e5e7eb;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+}
+
+.btn-green {
+  background: #16a34a;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+}
+
+.btn-blue {
+  background: #2563eb;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+}
+
+/* INFO BOX */
+.info {
+  max-width: 1100px;
+  margin: 35px auto;
+  background: #dbeafe;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.info.green {
+  background: #d1fae5;
+}
+
+.info ul {
+  margin-top: 10px;
+  padding-left: 20px;
+}
